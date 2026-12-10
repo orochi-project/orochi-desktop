@@ -193,7 +193,7 @@ theme_override_constants/margin_left = 64
 theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 64
 
-[node name="Button" type="Button" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer/PlayMarginContainer" unique_id=2143660589]
+[node name="Button" type="Button" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer/PlayMarginContainer" unique_id=2143660589 node_paths=PackedStringArray("scroll_container")]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_fsom3")
 theme_override_font_sizes/font_size = 75
@@ -202,6 +202,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_dn3lk")
 theme_override_styles/hover = SubResource("StyleBoxFlat_4ujhu")
 text = "Play"
 script = ExtResource("13_rrgl4")
+scroll_container = NodePath("../../../..")
 
 [node name="EditorMarginContainer" type="MarginContainer" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer" unique_id=1353878753]
 layout_mode = 2
@@ -209,7 +210,7 @@ theme_override_constants/margin_left = 64
 theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 64
 
-[node name="Button" type="Button" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer/EditorMarginContainer" unique_id=1820716833]
+[node name="Button" type="Button" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer/EditorMarginContainer" unique_id=1820716833 node_paths=PackedStringArray("scroll_container")]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_fsom3")
 theme_override_font_sizes/font_size = 75
@@ -218,6 +219,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_dn3lk")
 theme_override_styles/hover = SubResource("StyleBoxFlat_qel0l")
 text = "Editor"
 script = ExtResource("13_rrgl4")
+scroll_container = NodePath("../../../..")
 
 [node name="SettingsMarginContainer" type="MarginContainer" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer" unique_id=340347167]
 layout_mode = 2
@@ -225,7 +227,7 @@ theme_override_constants/margin_left = 64
 theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 64
 
-[node name="Button" type="Button" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer/SettingsMarginContainer" unique_id=1155709399]
+[node name="Button" type="Button" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer/SettingsMarginContainer" unique_id=1155709399 node_paths=PackedStringArray("scroll_container")]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_fsom3")
 theme_override_font_sizes/font_size = 75
@@ -234,3 +236,4 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_dn3lk")
 theme_override_styles/hover = SubResource("StyleBoxFlat_qel0l")
 text = "Settings"
 script = ExtResource("13_rrgl4")
+scroll_container = NodePath("../../../..")
