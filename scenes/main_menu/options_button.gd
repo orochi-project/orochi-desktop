@@ -21,6 +21,8 @@ enum Pivot {
 @export var restoration_duration: float = 0.1
 ## The side of the button on which the pivot is placed.
 @export var pivot: Pivot = Pivot.CENTER
+## The wipeout effect scene.
+@export var wipeout_scene: PackedScene
 
 var scale_tween: Tween
 
@@ -80,4 +82,8 @@ func _on_pressed():
 	if not scroll_container.on_button_pressed():
 		return
 
-	print("Clicked!")
+	var wipeout = wipeout_scene.instantiate() as Control
+	get_tree().root.add_child(wipeout)
+
+	var button_center = get_global_rect().get_center()
+	wipeout.play(button_center)

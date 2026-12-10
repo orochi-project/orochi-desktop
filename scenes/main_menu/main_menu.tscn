@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://by2qblp6n127c" path="res://scenes/main_menu/foreground_clouds_sprite_2d.gd" id="11_lqpn7"]
 [ext_resource type="Script" uid="uid://du6hmbcvughrh" path="res://scenes/main_menu/options_scroll_container.gd" id="12_qel0l"]
 [ext_resource type="Script" uid="uid://cm3oe601jcs2i" path="res://scenes/main_menu/options_button.gd" id="13_rrgl4"]
+[ext_resource type="PackedScene" uid="uid://clq0rq4ebisas" path="res://scenes/wipeout/wipeout.tscn" id="14_dn3lk"]
 
 [sub_resource type="RichTextEffect" id="RichTextEffect_x2yjq"]
 script = ExtResource("5_x2yjq")
@@ -203,6 +204,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_4ujhu")
 text = "Play"
 script = ExtResource("13_rrgl4")
 scroll_container = NodePath("../../../..")
+wipeout_scene = ExtResource("14_dn3lk")
 
 [node name="EditorMarginContainer" type="MarginContainer" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer" unique_id=1353878753]
 layout_mode = 2
@@ -220,6 +222,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_qel0l")
 text = "Editor"
 script = ExtResource("13_rrgl4")
 scroll_container = NodePath("../../../..")
+wipeout_scene = ExtResource("14_dn3lk")
 
 [node name="SettingsMarginContainer" type="MarginContainer" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer" unique_id=340347167]
 layout_mode = 2
@@ -237,3 +240,4 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_qel0l")
 text = "Settings"
 script = ExtResource("13_rrgl4")
 scroll_container = NodePath("../../../..")
+wipeout_scene = ExtResource("14_dn3lk")
