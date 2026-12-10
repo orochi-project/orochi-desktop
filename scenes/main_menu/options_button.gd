@@ -82,6 +82,8 @@ func _on_pressed():
 	if not scroll_container.on_button_pressed():
 		return
 
+	await get_tree().create_timer(decompression_duration).timeout
+
 	var wipeout = wipeout_scene.instantiate() as Control
 	get_tree().root.add_child(wipeout)
 
