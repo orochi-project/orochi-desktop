@@ -87,13 +87,11 @@ func _input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 
 
+## The callback process for button press events that ignores release signals if it resulted from a scroll that just ended.
+func on_button_pressed() -> bool:
+	return not _just_dragged
+
+
 func _clear_just_dragged() -> void:
 	await get_tree().process_frame
 	_just_dragged = false
-
-
-## The callback process for button press events that ignores release signals if it resulted from a scroll that just ended.
-# TODO: Implement this function.
-func _on_button_pressed() -> void:
-	if _just_dragged:
-		return

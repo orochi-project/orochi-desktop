@@ -7,6 +7,8 @@ enum Pivot {
 	BOTTOM,  ## Pivot to the bottom.
 }
 
+## The parent options scroll container.
+@export var scroll_container: ScrollContainer
 ## The vertical compression scale of the animation.
 @export var compression_scale: float = 0.8
 ## The vertical compression time of the animation.
@@ -36,6 +38,7 @@ func _ready() -> void:
 
 	button_down.connect(_on_button_down)
 	button_up.connect(_on_button_up)
+	pressed.connect(_on_pressed)
 
 
 func _on_button_down():
@@ -70,3 +73,11 @@ func _on_button_up():
 	scale_tween.tween_property(self, "scale", Vector2.ONE, restoration_duration) \
 			.set_trans(scale_tween.TRANS_QUAD) \
 			.set_ease(scale_tween.EASE_OUT)
+
+
+func _on_pressed():
+	# don't process if user was dragging
+	if not scroll_container.on_button_pressed():
+		return
+
+	print("Clicked!")
