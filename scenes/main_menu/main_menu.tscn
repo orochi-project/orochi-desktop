@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://bogpvr1i6vkgv" path="res://assets/images/backgrounds/main_menu/layer_0000_foreground_clouds.png" id="7_dn3lk"]
 [ext_resource type="Script" uid="uid://by2qblp6n127c" path="res://scenes/main_menu/foreground_clouds_sprite_2d.gd" id="11_lqpn7"]
 [ext_resource type="Script" uid="uid://du6hmbcvughrh" path="res://scenes/main_menu/options_scroll_container.gd" id="12_qel0l"]
+[ext_resource type="Script" uid="uid://cm3oe601jcs2i" path="res://scenes/main_menu/options_button.gd" id="13_rrgl4"]
 
 [sub_resource type="RichTextEffect" id="RichTextEffect_x2yjq"]
 script = ExtResource("5_x2yjq")
@@ -28,20 +29,17 @@ glow_strength = 1.25
 glow_blend_mode = 0
 glow_hdr_threshold = 0.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g8sw0"]
-content_margin_left = 20.0
-content_margin_top = 20.0
-content_margin_right = 20.0
-content_margin_bottom = 20.0
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rrgl4"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
-border_color = Color(0.8, 0.8, 0.8, 0)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lqpn7"]
-content_margin_left = 20.0
-content_margin_top = 20.0
-content_margin_right = 20.0
-content_margin_bottom = 20.0
-bg_color = Color(0.07064154, 0.679059, 0.7257284, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dn3lk"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ujhu"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qel0l"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [node name="MainMenu" type="Control" unique_id=705006943]
 layout_mode = 3
@@ -159,7 +157,7 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 768.0
+offset_top = 800.0
 offset_bottom = -120.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -187,62 +185,52 @@ theme_override_constants/margin_right = 100
 
 [node name="OptionsHBoxContainer" type="HBoxContainer" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer" unique_id=866032313]
 layout_mode = 2
-theme_override_constants/separation = 100
 alignment = 1
 
-[node name="PlayButton" type="Button" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer" unique_id=2143660589]
+[node name="PlayMarginContainer" type="MarginContainer" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer" unique_id=1042426150]
+layout_mode = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 64
+
+[node name="Button" type="Button" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer/PlayMarginContainer" unique_id=2143660589]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_fsom3")
 theme_override_font_sizes/font_size = 75
-theme_override_styles/normal = SubResource("StyleBoxFlat_g8sw0")
-theme_override_styles/hover = SubResource("StyleBoxFlat_lqpn7")
+theme_override_styles/normal = SubResource("StyleBoxFlat_rrgl4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dn3lk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4ujhu")
 text = "Play"
+script = ExtResource("13_rrgl4")
 
-[node name="SettingsButton" type="Button" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer" unique_id=1448975919]
+[node name="EditorMarginContainer" type="MarginContainer" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer" unique_id=1353878753]
+layout_mode = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 64
+
+[node name="Button" type="Button" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer/EditorMarginContainer" unique_id=1820716833]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_fsom3")
 theme_override_font_sizes/font_size = 75
-theme_override_styles/normal = SubResource("StyleBoxFlat_g8sw0")
-theme_override_styles/hover = SubResource("StyleBoxFlat_lqpn7")
+theme_override_styles/normal = SubResource("StyleBoxFlat_rrgl4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dn3lk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qel0l")
+text = "Editor"
+script = ExtResource("13_rrgl4")
+
+[node name="SettingsMarginContainer" type="MarginContainer" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer" unique_id=340347167]
+layout_mode = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 64
+
+[node name="Button" type="Button" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer/SettingsMarginContainer" unique_id=1155709399]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_fsom3")
+theme_override_font_sizes/font_size = 75
+theme_override_styles/normal = SubResource("StyleBoxFlat_rrgl4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dn3lk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qel0l")
 text = "Settings"
-
-[node name="CommunityButton" type="Button" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer" unique_id=455609091]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("1_fsom3")
-theme_override_font_sizes/font_size = 75
-theme_override_styles/normal = SubResource("StyleBoxFlat_g8sw0")
-theme_override_styles/hover = SubResource("StyleBoxFlat_lqpn7")
-text = "Community"
-
-[node name="EventButton" type="Button" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer" unique_id=39961309]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("1_fsom3")
-theme_override_font_sizes/font_size = 75
-theme_override_styles/normal = SubResource("StyleBoxFlat_g8sw0")
-theme_override_styles/hover = SubResource("StyleBoxFlat_lqpn7")
-text = "Event"
-
-[node name="TiersButton" type="Button" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer" unique_id=316454845]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("1_fsom3")
-theme_override_font_sizes/font_size = 75
-theme_override_styles/normal = SubResource("StyleBoxFlat_g8sw0")
-theme_override_styles/hover = SubResource("StyleBoxFlat_lqpn7")
-text = "Tiers
-"
-
-[node name="ShopButton" type="Button" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer" unique_id=1081112038]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("1_fsom3")
-theme_override_font_sizes/font_size = 75
-theme_override_styles/normal = SubResource("StyleBoxFlat_g8sw0")
-theme_override_styles/hover = SubResource("StyleBoxFlat_lqpn7")
-text = "Shop"
-
-[node name="StudioButton" type="Button" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer" unique_id=1603582588]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("1_fsom3")
-theme_override_font_sizes/font_size = 75
-theme_override_styles/normal = SubResource("StyleBoxFlat_g8sw0")
-theme_override_styles/hover = SubResource("StyleBoxFlat_lqpn7")
-text = "Studio"
+script = ExtResource("13_rrgl4")

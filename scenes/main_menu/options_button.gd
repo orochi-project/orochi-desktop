@@ -1,0 +1,72 @@
+extends Button
+
+## Determine which pivot type to use.
+enum Pivot {
+	TOP,  ## Pivot to the top.
+	CENTER,  ## Pivot to the center.
+	BOTTOM,  ## Pivot to the bottom.
+}
+
+## The vertical compression scale of the animation.
+@export var compression_scale: float = 0.8
+## The vertical compression time of the animation.
+@export var compression_duration: float = 0.2
+## The vertical decompression scale of the animation.
+@export var decompression_scale: float = 1.1
+## The vertical decompression time of the animation.
+@export var decompression_duration: float = 0.2
+## The time it takes to transition back to the original size.
+@export var restoration_duration: float = 0.1
+## The side of the button on which the pivot is placed.
+@export var pivot: Pivot = Pivot.CENTER
+
+var scale_tween: Tween
+
+
+func _ready() -> void:
+	await get_tree().process_frame
+
+	match pivot:
+		Pivot.TOP:
+			self.pivot_offset = Vector2(self.size.x / 2, 0)
+		Pivot.CENTER:
+			self.pivot_offset = self.size / 2
+		Pivot.BOTTOM:
+			self.pivot_offset = Vector2(self.size.x / 2, self.size.y)
+
+	button_down.connect(_on_button_down)
+	button_up.connect(_on_button_up)
+
+
+func _on_button_down():
+	if scale_tween:
+		scale_tween.kill()
+
+	scale_tween = create_tween()
+	scale_tween.tween_property(
+		self,
+		"scale",
+		Vector2(1.0, compression_scale),
+		compression_duration
+	) \
+			.set_trans(scale_tween.TRANS_BACK) \
+			.set_ease(scale_tween.EASE_OUT)
+
+
+func _on_button_up():
+	if scale_tween:
+		scale_tween.kill()
+
+	scale_tween = create_tween()
+	scale_tween.tween_property(
+		self,
+		"scale",
+		Vector2(1.0, decompression_scale),
+		decompression_duration
+	) \
+			.set_trans(scale_tween.TRANS_BACK) \
+			.set_ease(scale_tween.EASE_OUT)
+
+	scale_tween.tween_property(self, "scale", Vector2.ONE, restoration_duration) \
+			.set_trans(scale_tween.TRANS_QUAD) \
+			.set_ease(scale_tween.EASE_OUT)

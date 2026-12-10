@@ -1,9 +1,9 @@
 extends Parallax2D
 
-## Determines which anchor type to use.
+## Determine which anchor type to use.
 enum Anchor {
-	LEFT,  ## Anchors to the left side.
-	RIGHT,  ## Anchors to the right side.
+	LEFT,  ## Anchor to the left side.
+	RIGHT,  ## Anchor to the right side.
 }
 
 ## The speed at which the object rotates to a target angle.
