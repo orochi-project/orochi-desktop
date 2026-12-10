@@ -11,6 +11,9 @@
 [ext_resource type="Script" uid="uid://bi0e66duke5ft" path="res://scenes/main_menu/yamata_no_orochi_parallax_2d.gd" id="6_thkx5"]
 [ext_resource type="Texture2D" uid="uid://bogpvr1i6vkgv" path="res://assets/images/backgrounds/main_menu/layer_0000_foreground_clouds.png" id="7_dn3lk"]
 [ext_resource type="Script" uid="uid://by2qblp6n127c" path="res://scenes/main_menu/foreground_clouds_sprite_2d.gd" id="11_lqpn7"]
+[ext_resource type="Script" uid="uid://du6hmbcvughrh" path="res://scenes/main_menu/options_scroll_container.gd" id="12_qel0l"]
+[ext_resource type="Script" uid="uid://cm3oe601jcs2i" path="res://scenes/main_menu/options_button.gd" id="13_rrgl4"]
+[ext_resource type="PackedScene" uid="uid://clq0rq4ebisas" path="res://scenes/wipeout/wipeout.tscn" id="14_dn3lk"]
 
 [sub_resource type="RichTextEffect" id="RichTextEffect_x2yjq"]
 script = ExtResource("5_x2yjq")
@@ -20,31 +23,24 @@ metadata/_custom_type_script = "uid://byuqmd7wi2o6q"
 script = ExtResource("5_x2yjq")
 metadata/_custom_type_script = "uid://byuqmd7wi2o6q"
 
-[sub_resource type="GDScript" id="GDScript_qel0l"]
-script/source = "extends Parallax2D
-
-## Movement speed in pixels per second.
-@export var movement_velocity: float = 60.0
-
-## Width of one image in pixels.
-@export var texture_width: float = 1920.0
-
-
-func _process(delta: float) -> void:
-	position.x += movement_velocity * delta
-
-	if position.x >= texture_width:
-		position.x -= texture_width
-	elif position.x <= -texture_width:
-		position.x += texture_width
-"
-
 [sub_resource type="Environment" id="Environment_myi6a"]
 background_mode = 3
 glow_enabled = true
 glow_strength = 1.25
 glow_blend_mode = 0
 glow_hdr_threshold = 0.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rrgl4"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dn3lk"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ujhu"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qel0l"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
 
 [node name="MainMenu" type="Control" unique_id=705006943]
 layout_mode = 3
@@ -144,7 +140,6 @@ region_enabled = true
 region_rect = Rect2(-1920, -1080, 5760, 3240)
 
 [node name="ForegroundCloudsParallax2D" type="Parallax2D" parent="BackgroundNode2D" unique_id=429256941]
-script = SubResource("GDScript_qel0l")
 
 [node name="Sprite2D" type="Sprite2D" parent="BackgroundNode2D/ForegroundCloudsParallax2D" unique_id=1681658798]
 texture_repeat = 2
@@ -157,3 +152,92 @@ script = ExtResource("11_lqpn7")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=274927699]
 environment = SubResource("Environment_myi6a")
+
+[node name="OptionsColorRect" type="ColorRect" parent="." unique_id=1183880232]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 800.0
+offset_bottom = -120.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="OptionsScrollContainer" type="ScrollContainer" parent="OptionsColorRect" unique_id=2077391559]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scroll_horizontal_custom_step = 20.0
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 0
+scroll_horizontal_by_default = true
+script = ExtResource("12_qel0l")
+
+[node name="OptionsMarginContainer" type="MarginContainer" parent="OptionsColorRect/OptionsScrollContainer" unique_id=163797634]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_right = 100
+
+[node name="OptionsHBoxContainer" type="HBoxContainer" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer" unique_id=866032313]
+layout_mode = 2
+alignment = 1
+
+[node name="PlayMarginContainer" type="MarginContainer" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer" unique_id=1042426150]
+layout_mode = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 64
+
+[node name="Button" type="Button" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer/PlayMarginContainer" unique_id=2143660589 node_paths=PackedStringArray("scroll_container")]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_fsom3")
+theme_override_font_sizes/font_size = 75
+theme_override_styles/normal = SubResource("StyleBoxFlat_rrgl4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dn3lk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_4ujhu")
+text = "Play"
+script = ExtResource("13_rrgl4")
+scroll_container = NodePath("../../../..")
+wipeout_scene = ExtResource("14_dn3lk")
+
+[node name="EditorMarginContainer" type="MarginContainer" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer" unique_id=1353878753]
+layout_mode = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 64
+
+[node name="Button" type="Button" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer/EditorMarginContainer" unique_id=1820716833 node_paths=PackedStringArray("scroll_container")]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_fsom3")
+theme_override_font_sizes/font_size = 75
+theme_override_styles/normal = SubResource("StyleBoxFlat_rrgl4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dn3lk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qel0l")
+text = "Editor"
+script = ExtResource("13_rrgl4")
+scroll_container = NodePath("../../../..")
+wipeout_scene = ExtResource("14_dn3lk")
+
+[node name="SettingsMarginContainer" type="MarginContainer" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer" unique_id=340347167]
+layout_mode = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 64
+
+[node name="Button" type="Button" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer/SettingsMarginContainer" unique_id=1155709399 node_paths=PackedStringArray("scroll_container")]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_fsom3")
+theme_override_font_sizes/font_size = 75
+theme_override_styles/normal = SubResource("StyleBoxFlat_rrgl4")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dn3lk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_qel0l")
+text = "Settings"
+script = ExtResource("13_rrgl4")
+scroll_container = NodePath("../../../..")
+wipeout_scene = ExtResource("14_dn3lk")
