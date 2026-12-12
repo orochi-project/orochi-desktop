@@ -24,11 +24,11 @@ enum Pivot {
 ## The wipeout effect scene.
 @export var wipeout_scene: PackedScene
 
-var scale_tween: Tween
+var _scale_tween: Tween
 
 
 func _ready() -> void:
-	await get_tree().process_frame
+	await self.get_tree().process_frame
 
 	match pivot:
 		Pivot.TOP:
@@ -38,48 +38,47 @@ func _ready() -> void:
 		Pivot.BOTTOM:
 			self.pivot_offset = Vector2(self.size.x / 2, self.size.y)
 
-	button_down.connect(_on_button_down)
-	button_up.connect(_on_button_up)
-	pressed.connect(_on_pressed)
+	self.button_down.connect(_on_button_down)
+	self.button_up.connect(_on_button_up)
+	self.pressed.connect(_on_pressed)
 
 
 func _on_button_down():
-	if scale_tween:
-		scale_tween.kill()
+	if _scale_tween:
+		_scale_tween.kill()
 
-	scale_tween = create_tween()
-	scale_tween.tween_property(
+	_scale_tween = create_tween()
+	_scale_tween.tween_property(
 		self,
 		"scale",
 		Vector2(1.0, compression_scale),
 		compression_duration
-	) \
-			.set_trans(scale_tween.TRANS_BACK) \
-			.set_ease(scale_tween.EASE_OUT)
+	).set_trans(_scale_tween.TRANS_BACK).set_ease(_scale_tween.EASE_OUT)
 
 
 func _on_button_up():
-	if scale_tween:
-		scale_tween.kill()
+	if _scale_tween:
+		_scale_tween.kill()
 
-	scale_tween = create_tween()
-	scale_tween.tween_property(
+	_scale_tween = create_tween()
+	_scale_tween.tween_property(
 		self,
 		"scale",
 		Vector2(1.0, decompression_scale),
 		decompression_duration
-	) \
-			.set_trans(scale_tween.TRANS_BACK) \
-			.set_ease(scale_tween.EASE_OUT)
+	).set_trans(_scale_tween.TRANS_BACK).set_ease(_scale_tween.EASE_OUT)
 
-	scale_tween.tween_property(self, "scale", Vector2.ONE, restoration_duration) \
-			.set_trans(scale_tween.TRANS_QUAD) \
-			.set_ease(scale_tween.EASE_OUT)
+	_scale_tween.tween_property(
+		self,
+		"scale",
+		Vector2.ONE,
+		restoration_duration
+	).set_trans(_scale_tween.TRANS_QUAD).set_ease(_scale_tween.EASE_OUT)
 
 
 func _on_pressed():
 	# don't process if user was dragging
-	if not scroll_container.on_button_pressed():
+	if not self.scroll_container.on_button_pressed():
 		return
 
 	await self.get_tree().create_timer(decompression_duration).timeout

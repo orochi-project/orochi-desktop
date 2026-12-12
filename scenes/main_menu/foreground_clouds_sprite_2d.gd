@@ -5,18 +5,18 @@ extends Sprite2D
 ## The width of one repeated image in pixels.
 @export var texture_width: float = 1920.0
 
-var starting_x: float
+var _starting_x: float
 
 
 func _ready() -> void:
-	starting_x = position.x
+	_starting_x = self.position.x
 
 
 func _process(delta: float) -> void:
-	position.x += movement_velocity * delta
+	self.position.x += movement_velocity * delta
 
-	# Reposition the image to make it scroll forever
-	if position.x >= starting_x + texture_width:
-		position.x -= texture_width
-	elif position.x <= starting_x - texture_width:
-		position.x += texture_width
+	# reposition the image to make it scroll forever
+	if self.position.x >= _starting_x + texture_width:
+		self.position.x -= texture_width
+	elif self.position.x <= _starting_x - texture_width:
+		self.position.x += texture_width
