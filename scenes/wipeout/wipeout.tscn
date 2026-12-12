@@ -1,12 +1,10 @@
 [gd_scene format=3 uid="uid://clq0rq4ebisas"]
 
 [ext_resource type="Script" uid="uid://bbyyqwocjb00p" path="res://scenes/wipeout/wipeout.gd" id="1_h0n37"]
+[ext_resource type="FontFile" uid="uid://cdjrhsyk4w1js" path="res://assets/fonts/dotgothic16/dotgothic16_regular.ttf" id="2_fyhpy"]
 
 [node name="Wipeout" type="Control" unique_id=1041706458]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+anchors_preset = 0
 script = ExtResource("1_h0n37")
+tip_font = ExtResource("2_fyhpy")
