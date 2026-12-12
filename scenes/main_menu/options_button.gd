@@ -87,4 +87,4 @@ func _on_pressed():
 	self.get_tree().root.add_child(wipeout)
 
 	var button_center = get_global_rect().get_center()
-	wipeout.open(button_center)
+	wipeout.expand(button_center)

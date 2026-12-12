@@ -23,12 +23,12 @@ func _ready() -> void:
 	self.z_index = 100
 
 
-## Play the opening wipeout transition from a point of origin with tip messages.[br][br]
+## Play the expanding wipeout transition from a point of origin with tip messages.[br][br]
 ## [param origin]: The coordinates of the point of origin at which the wipeout begins.[br]
 ## [param duration]: The duration, in seconds, of the wipeout animation.[br]
 ## [param tips]: An array of messages to display in order, cycling forward at an interval.
 ## [param tip_duration]: The duration, in seconds, each tip message lasts before cycling forward.
-func open(
+func expand(
 	origin: Vector2,
 	animation_duration: float = 0.5,
 	tips: Array[String] = [],
