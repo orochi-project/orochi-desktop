@@ -120,7 +120,7 @@ func _draw() -> void:
 	if _current_tip.is_empty():
 		return
 
-	var position: Vector2 = Vector2(40, size.y - 40)
+	var pos: Vector2 = Vector2(40, size.y - 40)
 	var font_size: int = 36
 
 	for i in range(_visible_tip_characters):
@@ -140,7 +140,7 @@ func _draw() -> void:
 			character_color
 		)
 
-		position.x += tip_font.get_string_size(
+		pos.x += tip_font.get_string_size(
 			character,
 			HORIZONTAL_ALIGNMENT_LEFT,
 			-1,
