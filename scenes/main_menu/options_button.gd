@@ -21,8 +21,8 @@ enum Pivot {
 @export var restoration_duration: float = 0.1
 ## The side of the button on which the pivot is placed.
 @export var pivot: Pivot = Pivot.CENTER
-## The wipeout effect scene.
-@export var wipeout_scene: PackedScene
+## The scene to transition to.
+@export var target_scene: PackedScene
 
 var _scale_tween: Tween
 
@@ -67,7 +67,6 @@ func _on_button_up():
 		Vector2(1.0, decompression_scale),
 		decompression_duration
 	).set_trans(_scale_tween.TRANS_BACK).set_ease(_scale_tween.EASE_OUT)
-
 	_scale_tween.tween_property(
 		self,
 		"scale",
@@ -83,8 +82,10 @@ func _on_pressed():
 
 	await self.get_tree().create_timer(decompression_duration).timeout
 
-	var wipeout = wipeout_scene.instantiate() as Control
-	self.get_tree().root.add_child(wipeout)
-
 	var button_center = get_global_rect().get_center()
-	wipeout.expand(button_center)
+
+	if target_scene:
+		WipeoutSceneLoader.play(
+			target_scene.resource_path,
+			button_center
+		)
