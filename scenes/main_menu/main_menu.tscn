@@ -163,10 +163,11 @@ environment = SubResource("Environment_myi6a")
 
 [node name="OptionsColorRect" type="ColorRect" parent="." unique_id=1183880232]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
+anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 896.0
+offset_top = -184.0
 offset_bottom = -56.0
 grow_horizontal = 2
 grow_vertical = 2
