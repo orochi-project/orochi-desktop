@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cmyqag1m6hg3"
-path="res://.godot/imported/layer_0003_mountains.png-69794f2d654975f9697153d763e81b8b.ctex"
+uid="uid://bimyp0s1n3ttg"
+path="res://.godot/imported/layer_0001_atmosphere.png-6e1a2cfaf205c704607395bd1c881893.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/backgrounds/main_menu/layer_0003_mountains.png"
-dest_files=["res://.godot/imported/layer_0003_mountains.png-69794f2d654975f9697153d763e81b8b.ctex"]
+source_file="res://assets/images/backgrounds/main_menu_old/layer_0001_atmosphere.png"
+dest_files=["res://.godot/imported/layer_0001_atmosphere.png-6e1a2cfaf205c704607395bd1c881893.ctex"]
 
 [params]
 
