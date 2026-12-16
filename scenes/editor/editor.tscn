@@ -1,3 +1,105 @@
 [gd_scene format=3 uid="uid://c4ge46x737vxu"]
 
-[node name="Editor" type="Node2D" unique_id=1930677701]
+[ext_resource type="FontFile" uid="uid://bkfafamw1lg85" path="res://assets/fonts/wdxl_lubrifont_jpn/wdxl_lubrifont_jpn_regular.ttf" id="1_bc6i7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_myi6a"]
+bg_color = Color(0.08627451, 0.08627451, 0.08627451, 1)
+border_width_bottom = 2
+border_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bc6i7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bc6i7"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+draw_center = false
+border_width_top = 1
+border_color = Color(0.8392157, 0.21960784, 0.23137255, 1)
+expand_margin_left = 6.0
+expand_margin_right = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m0is4"]
+bg_color = Color(0.0627451, 0.0627451, 0.0627451, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 1
+expand_margin_left = 12.0
+expand_margin_right = 12.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7gtdv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jwsr6"]
+
+[node name="Editor" type="Control" unique_id=529946480]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackgroundColorRect" type="ColorRect" parent="." unique_id=550349476]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09411765, 0.09411765, 0.09411765, 1)
+
+[node name="HeaderPanelContainer" type="PanelContainer" parent="BackgroundColorRect" unique_id=898545499]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 80.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_myi6a")
+
+[node name="HeaderMarginContainer" type="MarginContainer" parent="BackgroundColorRect/HeaderPanelContainer" unique_id=591629941]
+layout_mode = 2
+theme_override_constants/margin_left = 64
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 64
+theme_override_constants/margin_bottom = 16
+
+[node name="HeaderHBoxContainer" type="HBoxContainer" parent="BackgroundColorRect/HeaderPanelContainer/HeaderMarginContainer" unique_id=1261358258]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="FileButton" type="Button" parent="BackgroundColorRect/HeaderPanelContainer/HeaderMarginContainer/HeaderHBoxContainer" unique_id=2004795247]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7294118, 0.7294118, 0.7294118, 1)
+theme_override_colors/font_pressed_color = Color(0.8392157, 0.21960784, 0.23137255, 1)
+theme_override_fonts/font = ExtResource("1_bc6i7")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxEmpty_bc6i7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bc6i7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_m0is4")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_7gtdv")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_jwsr6")
+text = "file"
+
+[node name="EditButton" type="Button" parent="BackgroundColorRect/HeaderPanelContainer/HeaderMarginContainer/HeaderHBoxContainer" unique_id=1703109299]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7294118, 0.7294118, 0.7294118, 1)
+theme_override_colors/font_pressed_color = Color(0.8392157, 0.21960784, 0.23137255, 1)
+theme_override_fonts/font = ExtResource("1_bc6i7")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxEmpty_bc6i7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bc6i7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_m0is4")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_7gtdv")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_jwsr6")
+text = "edit"
+
+[node name="ViewButton" type="Button" parent="BackgroundColorRect/HeaderPanelContainer/HeaderMarginContainer/HeaderHBoxContainer" unique_id=304542041]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7294118, 0.7294118, 0.7294118, 1)
+theme_override_colors/font_pressed_color = Color(0.8392157, 0.21960784, 0.23137255, 1)
+theme_override_fonts/font = ExtResource("1_bc6i7")
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxEmpty_bc6i7")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bc6i7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_m0is4")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_7gtdv")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_jwsr6")
+text = "view"
