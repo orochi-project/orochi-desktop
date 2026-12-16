@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://vkcistu02y35"
-path="res://.godot/imported/layer_0004_background_smoke.png-7fde66219a568b1f4bc446f732b23396.ctex"
+uid="uid://ce7hissanpjcx"
+path="res://.godot/imported/main_menu_0002_light_swirls.png-33cf9240d215236c1368785464bc302b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/backgrounds/main_menu/layer_0004_background_smoke.png"
-dest_files=["res://.godot/imported/layer_0004_background_smoke.png-7fde66219a568b1f4bc446f732b23396.ctex"]
+source_file="res://assets/images/backgrounds/main_menu/main_menu_0002_light_swirls.png"
+dest_files=["res://.godot/imported/main_menu_0002_light_swirls.png-33cf9240d215236c1368785464bc302b.ctex"]
 
 [params]
 

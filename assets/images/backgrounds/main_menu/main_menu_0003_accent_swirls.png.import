@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bogpvr1i6vkgv"
-path="res://.godot/imported/layer_0000_foreground_clouds.png-6cf835b378b0f319cf2ad7cf12981875.ctex"
+uid="uid://dk8oq2a6nrprw"
+path="res://.godot/imported/main_menu_0003_accent_swirls.png-bf91a3871e647d26159fe78a471f2d86.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/backgrounds/main_menu/layer_0000_foreground_clouds.png"
-dest_files=["res://.godot/imported/layer_0000_foreground_clouds.png-6cf835b378b0f319cf2ad7cf12981875.ctex"]
+source_file="res://assets/images/backgrounds/main_menu/main_menu_0003_accent_swirls.png"
+dest_files=["res://.godot/imported/main_menu_0003_accent_swirls.png-bf91a3871e647d26159fe78a471f2d86.ctex"]
 
 [params]
 

@@ -2,14 +2,14 @@
 
 [ext_resource type="Script" uid="uid://b7vy56662fenp" path="res://scenes/main_menu/background_node_2d.gd" id="1_5seab"]
 [ext_resource type="FontFile" uid="uid://bkfafamw1lg85" path="res://assets/fonts/wdxl_lubrifont_jpn/wdxl_lubrifont_jpn_regular.ttf" id="1_fsom3"]
-[ext_resource type="Texture2D" uid="uid://s1kic71wercs" path="res://assets/images/backgrounds/main_menu/layer_0005_sky.png" id="2_5seab"]
-[ext_resource type="Texture2D" uid="uid://vkcistu02y35" path="res://assets/images/backgrounds/main_menu/layer_0004_background_smoke.png" id="3_5seab"]
-[ext_resource type="Texture2D" uid="uid://cmyqag1m6hg3" path="res://assets/images/backgrounds/main_menu/layer_0003_mountains.png" id="5_5seab"]
+[ext_resource type="Texture2D" uid="uid://drjjv8qhok2oh" path="res://assets/images/backgrounds/main_menu/main_menu_0006_sky.png" id="2_dn3lk"]
+[ext_resource type="Texture2D" uid="uid://31wgnnyq8ld5" path="res://assets/images/backgrounds/main_menu/main_menu_0005_sun.png" id="3_4ujhu"]
+[ext_resource type="Texture2D" uid="uid://dk8oq2a6nrprw" path="res://assets/images/backgrounds/main_menu/main_menu_0003_accent_swirls.png" id="4_vnpsp"]
+[ext_resource type="Texture2D" uid="uid://ce7hissanpjcx" path="res://assets/images/backgrounds/main_menu/main_menu_0002_light_swirls.png" id="5_a1gy5"]
 [ext_resource type="Script" uid="uid://byuqmd7wi2o6q" path="res://scripts/rich_text_label/random_flicker.gd" id="5_x2yjq"]
-[ext_resource type="Texture2D" uid="uid://ccl7o8mnu0tw1" path="res://assets/images/backgrounds/main_menu/layer_0002_yamata_no_orochi.png" id="6_4xg86"]
-[ext_resource type="Texture2D" uid="uid://bimyp0s1n3ttg" path="res://assets/images/backgrounds/main_menu/layer_0001_atmosphere.png" id="6_rrgl4"]
-[ext_resource type="Script" uid="uid://bi0e66duke5ft" path="res://scenes/main_menu/yamata_no_orochi_parallax_2d.gd" id="6_thkx5"]
-[ext_resource type="Texture2D" uid="uid://bogpvr1i6vkgv" path="res://assets/images/backgrounds/main_menu/layer_0000_foreground_clouds.png" id="7_dn3lk"]
+[ext_resource type="Texture2D" uid="uid://cjbhkt3ge4wx" path="res://assets/images/backgrounds/main_menu/main_menu_0004_mountains.png" id="8_dn3lk"]
+[ext_resource type="Texture2D" uid="uid://cu7vpukguw872" path="res://assets/images/backgrounds/main_menu/main_menu_0001_plants.png" id="9_bq5lc"]
+[ext_resource type="Texture2D" uid="uid://ma3osw6ugyqc" path="res://assets/images/backgrounds/main_menu/main_menu_0000_clouds.png" id="10_xac7c"]
 [ext_resource type="Script" uid="uid://by2qblp6n127c" path="res://scenes/main_menu/foreground_clouds_sprite_2d.gd" id="11_lqpn7"]
 [ext_resource type="Script" uid="uid://du6hmbcvughrh" path="res://scenes/main_menu/options_scroll_container.gd" id="12_qel0l"]
 [ext_resource type="Script" uid="uid://cm3oe601jcs2i" path="res://scenes/main_menu/options_button.gd" id="13_rrgl4"]
@@ -52,24 +52,43 @@ grow_vertical = 2
 
 [node name="BackgroundNode2D" type="Node2D" parent="." unique_id=2008775116]
 script = ExtResource("1_5seab")
-mouse_strengths = Array[float]([8.0, 12.0, 16.0, 24.0, 32.0, 64.0, 128.0])
+mouse_strengths = Array[float]([4.0, 8.0, 12.0, 16.0, 24.0, 32.0, 48.0, 64.0])
 
 [node name="SkyParallax2D" type="Parallax2D" parent="BackgroundNode2D" unique_id=24174464]
 
 [node name="Sprite2D" type="Sprite2D" parent="BackgroundNode2D/SkyParallax2D" unique_id=233159531]
 texture_repeat = 3
 position = Vector2(-1920, -1080)
-texture = ExtResource("2_5seab")
+texture = ExtResource("2_dn3lk")
 centered = false
 region_enabled = true
 region_rect = Rect2(-1920, -1080, 5760, 3240)
 
-[node name="BackgroundSmokeParallax2D" type="Parallax2D" parent="BackgroundNode2D" unique_id=2086292005]
+[node name="SunParallax2D" type="Parallax2D" parent="BackgroundNode2D" unique_id=2086292005]
 
-[node name="Sprite2D" type="Sprite2D" parent="BackgroundNode2D/BackgroundSmokeParallax2D" unique_id=1481687629]
+[node name="Sprite2D" type="Sprite2D" parent="BackgroundNode2D/SunParallax2D" unique_id=1481687629]
+position = Vector2(-1920, -1080)
+texture = ExtResource("3_4ujhu")
+centered = false
+region_enabled = true
+region_rect = Rect2(-1920, -1080, 5760, 3240)
+
+[node name="AccentSwirlsParallax2D" type="Parallax2D" parent="BackgroundNode2D" unique_id=733701150]
+
+[node name="Sprite2D" type="Sprite2D" parent="BackgroundNode2D/AccentSwirlsParallax2D" unique_id=1232550868]
 texture_repeat = 3
 position = Vector2(-1920, -1080)
-texture = ExtResource("3_5seab")
+texture = ExtResource("4_vnpsp")
+centered = false
+region_enabled = true
+region_rect = Rect2(-1920, -1080, 5760, 3240)
+
+[node name="LightSwirlsParallax2D" type="Parallax2D" parent="BackgroundNode2D" unique_id=1324731520]
+
+[node name="Sprite2D" type="Sprite2D" parent="BackgroundNode2D/LightSwirlsParallax2D" unique_id=878389877]
+texture_repeat = 3
+position = Vector2(-1920, -1080)
+texture = ExtResource("5_a1gy5")
 centered = false
 region_enabled = true
 region_rect = Rect2(-1920, -1080, 5760, 3240)
@@ -82,10 +101,10 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = 1133.0
-offset_top = 364.0
-offset_right = 1542.0
-offset_bottom = 716.0
+offset_left = 1132.0
+offset_top = 396.0
+offset_right = 1541.0
+offset_bottom = 748.0
 grow_horizontal = 0
 grow_vertical = 2
 theme_override_constants/separation = -104
@@ -108,43 +127,32 @@ text = "[flicker]orochi[/flicker]"
 fit_content = true
 custom_effects = [SubResource("RichTextEffect_lqpn7")]
 
-[node name="MountainsParallax2D" type="Parallax2D" parent="BackgroundNode2D" unique_id=733701150]
+[node name="MountainsParallax2D" type="Parallax2D" parent="BackgroundNode2D" unique_id=1300724928]
 
-[node name="Sprite2D" type="Sprite2D" parent="BackgroundNode2D/MountainsParallax2D" unique_id=1232550868]
+[node name="Sprite2D" type="Sprite2D" parent="BackgroundNode2D/MountainsParallax2D" unique_id=1897009806]
 texture_repeat = 3
 position = Vector2(-1920, -1080)
-texture = ExtResource("5_5seab")
+texture = ExtResource("8_dn3lk")
 centered = false
 region_enabled = true
-region_rect = Rect2(-1920, -1080, 5760, 3240)
+region_rect = Rect2(1920, 1080, 5760, 3240)
 
-[node name="YamataNoOrochiParallax2D" type="Parallax2D" parent="BackgroundNode2D" unique_id=160772828]
-script = ExtResource("6_thkx5")
+[node name="PlantsParallax2D" type="Parallax2D" parent="BackgroundNode2D" unique_id=429256941]
 
-[node name="Sprite2D" type="Sprite2D" parent="BackgroundNode2D/YamataNoOrochiParallax2D" unique_id=1635008927]
+[node name="Sprite2D" type="Sprite2D" parent="BackgroundNode2D/PlantsParallax2D" unique_id=1681658798]
 texture_repeat = 3
 position = Vector2(-1920, -1080)
-texture = ExtResource("6_4xg86")
+texture = ExtResource("9_bq5lc")
 centered = false
 region_enabled = true
-region_rect = Rect2(-1920, -1080, 5760, 3240)
+region_rect = Rect2(1920, 1080, 5760, 3240)
 
-[node name="AtmosphereParallax2D2" type="Parallax2D" parent="BackgroundNode2D" unique_id=1324731520]
+[node name="CloudsParallax2D" type="Parallax2D" parent="BackgroundNode2D" unique_id=658328243]
 
-[node name="Sprite2D" type="Sprite2D" parent="BackgroundNode2D/AtmosphereParallax2D2" unique_id=878389877]
-texture_repeat = 3
-position = Vector2(-1920, -1080)
-texture = ExtResource("6_rrgl4")
-centered = false
-region_enabled = true
-region_rect = Rect2(-1920, -1080, 5760, 3240)
-
-[node name="ForegroundCloudsParallax2D" type="Parallax2D" parent="BackgroundNode2D" unique_id=429256941]
-
-[node name="Sprite2D" type="Sprite2D" parent="BackgroundNode2D/ForegroundCloudsParallax2D" unique_id=1681658798]
+[node name="Sprite2D" type="Sprite2D" parent="BackgroundNode2D/CloudsParallax2D" unique_id=216025043]
 texture_repeat = 2
 position = Vector2(-1920, -1080)
-texture = ExtResource("7_dn3lk")
+texture = ExtResource("10_xac7c")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 5760, 3240)
@@ -155,14 +163,15 @@ environment = SubResource("Environment_myi6a")
 
 [node name="OptionsColorRect" type="ColorRect" parent="." unique_id=1183880232]
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = -1
+anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 800.0
-offset_bottom = -120.0
+offset_top = -184.0
+offset_bottom = -56.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.5882353)
+color = Color(0, 0, 0, 0.2509804)
 
 [node name="OptionsScrollContainer" type="ScrollContainer" parent="OptionsColorRect" unique_id=2077391559]
 layout_mode = 1
@@ -197,11 +206,11 @@ theme_override_constants/margin_right = 64
 [node name="Button" type="Button" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer/PlayMarginContainer" unique_id=2143660589 node_paths=PackedStringArray("scroll_container")]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_fsom3")
-theme_override_font_sizes/font_size = 75
+theme_override_font_sizes/font_size = 64
 theme_override_styles/normal = SubResource("StyleBoxFlat_rrgl4")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_dn3lk")
 theme_override_styles/hover = SubResource("StyleBoxFlat_4ujhu")
-text = "Play"
+text = "play"
 script = ExtResource("13_rrgl4")
 scroll_container = NodePath("../../../..")
 
@@ -214,11 +223,11 @@ theme_override_constants/margin_right = 64
 [node name="Button" type="Button" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer/EditorMarginContainer" unique_id=1820716833 node_paths=PackedStringArray("scroll_container")]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_fsom3")
-theme_override_font_sizes/font_size = 75
+theme_override_font_sizes/font_size = 64
 theme_override_styles/normal = SubResource("StyleBoxFlat_rrgl4")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_dn3lk")
 theme_override_styles/hover = SubResource("StyleBoxFlat_qel0l")
-text = "Editor"
+text = "editor"
 script = ExtResource("13_rrgl4")
 scroll_container = NodePath("../../../..")
 target_scene = ExtResource("14_dn3lk")
@@ -232,10 +241,10 @@ theme_override_constants/margin_right = 64
 [node name="Button" type="Button" parent="OptionsColorRect/OptionsScrollContainer/OptionsMarginContainer/OptionsHBoxContainer/SettingsMarginContainer" unique_id=1155709399 node_paths=PackedStringArray("scroll_container")]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_fsom3")
-theme_override_font_sizes/font_size = 75
+theme_override_font_sizes/font_size = 64
 theme_override_styles/normal = SubResource("StyleBoxFlat_rrgl4")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_dn3lk")
 theme_override_styles/hover = SubResource("StyleBoxFlat_qel0l")
-text = "Settings"
+text = "settings"
 script = ExtResource("13_rrgl4")
 scroll_container = NodePath("../../../..")

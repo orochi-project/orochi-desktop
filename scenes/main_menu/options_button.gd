@@ -82,7 +82,7 @@ func _on_pressed():
 
 	await self.get_tree().create_timer(decompression_duration).timeout
 
-	var button_center = get_global_rect().get_center()
+	var button_center = self.get_global_rect().get_center()
 
 	if target_scene:
 		WipeoutSceneLoader.play(

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ccl7o8mnu0tw1"
-path="res://.godot/imported/layer_0002_yamata_no_orochi.png-34c2170f1abe3139be9342d8889cd2c1.ctex"
+uid="uid://31wgnnyq8ld5"
+path="res://.godot/imported/main_menu_0005_sun.png-61f18a1aa26101964217cb8e6b772e17.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/backgrounds/main_menu/layer_0002_yamata_no_orochi.png"
-dest_files=["res://.godot/imported/layer_0002_yamata_no_orochi.png-34c2170f1abe3139be9342d8889cd2c1.ctex"]
+source_file="res://assets/images/backgrounds/main_menu/main_menu_0005_sun.png"
+dest_files=["res://.godot/imported/main_menu_0005_sun.png-61f18a1aa26101964217cb8e6b772e17.ctex"]
 
 [params]
 
