@@ -1,23 +1,17 @@
 [gd_scene format=3 uid="uid://c4ge46x737vxu"]
 
-[ext_resource type="FontFile" uid="uid://bkfafamw1lg85" path="res://assets/fonts/wdxl_lubrifont_jpn/wdxl_lubrifont_jpn_regular.ttf" id="1_bc6i7"]
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_myi6a"]
 bg_color = Color(0.08627451, 0.08627451, 0.08627451, 1)
 border_width_bottom = 2
 border_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bc6i7"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ro56m"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bc6i7"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
-draw_center = false
-border_width_top = 1
-border_color = Color(0.8392157, 0.21960784, 0.23137255, 1)
-expand_margin_left = 6.0
-expand_margin_right = 6.0
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_p4u40"]
+color = Color(0.8392157, 0.21960784, 0.23137255, 1)
+thickness = 2
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m0is4"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rolao"]
 bg_color = Color(0.0627451, 0.0627451, 0.0627451, 1)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
@@ -27,9 +21,9 @@ corner_detail = 1
 expand_margin_left = 12.0
 expand_margin_right = 12.0
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7gtdv"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qbwwq"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jwsr6"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5q5vg"]
 
 [node name="Editor" type="Control" unique_id=529946480]
 layout_mode = 3
@@ -65,41 +59,47 @@ theme_override_constants/margin_bottom = 16
 layout_mode = 2
 theme_override_constants/separation = 32
 
-[node name="FileButton" type="Button" parent="BackgroundColorRect/HeaderPanelContainer/HeaderMarginContainer/HeaderHBoxContainer" unique_id=2004795247]
+[node name="FileButton" type="MenuButton" parent="BackgroundColorRect/HeaderPanelContainer/HeaderMarginContainer/HeaderHBoxContainer" unique_id=34296908]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7294118, 0.7294118, 0.7294118, 1)
 theme_override_colors/font_pressed_color = Color(0.8392157, 0.21960784, 0.23137255, 1)
-theme_override_fonts/font = ExtResource("1_bc6i7")
+theme_override_colors/font_hover_pressed_color = Color(0.8392157, 0.21960784, 0.23137255, 1)
 theme_override_font_sizes/font_size = 28
-theme_override_styles/normal = SubResource("StyleBoxEmpty_bc6i7")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_bc6i7")
-theme_override_styles/hover = SubResource("StyleBoxFlat_m0is4")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_7gtdv")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_jwsr6")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ro56m")
+theme_override_styles/pressed = SubResource("StyleBoxLine_p4u40")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rolao")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_qbwwq")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5q5vg")
 text = "file"
+flat = false
+switch_on_hover = true
 
-[node name="EditButton" type="Button" parent="BackgroundColorRect/HeaderPanelContainer/HeaderMarginContainer/HeaderHBoxContainer" unique_id=1703109299]
+[node name="EditButton" type="MenuButton" parent="BackgroundColorRect/HeaderPanelContainer/HeaderMarginContainer/HeaderHBoxContainer" unique_id=415207714]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7294118, 0.7294118, 0.7294118, 1)
 theme_override_colors/font_pressed_color = Color(0.8392157, 0.21960784, 0.23137255, 1)
-theme_override_fonts/font = ExtResource("1_bc6i7")
+theme_override_colors/font_hover_pressed_color = Color(0.8392157, 0.21960784, 0.23137255, 1)
 theme_override_font_sizes/font_size = 28
-theme_override_styles/normal = SubResource("StyleBoxEmpty_bc6i7")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_bc6i7")
-theme_override_styles/hover = SubResource("StyleBoxFlat_m0is4")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_7gtdv")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_jwsr6")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ro56m")
+theme_override_styles/pressed = SubResource("StyleBoxLine_p4u40")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rolao")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_qbwwq")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5q5vg")
 text = "edit"
+flat = false
+switch_on_hover = true
 
-[node name="ViewButton" type="Button" parent="BackgroundColorRect/HeaderPanelContainer/HeaderMarginContainer/HeaderHBoxContainer" unique_id=304542041]
+[node name="ViewButton" type="MenuButton" parent="BackgroundColorRect/HeaderPanelContainer/HeaderMarginContainer/HeaderHBoxContainer" unique_id=397250555]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7294118, 0.7294118, 0.7294118, 1)
 theme_override_colors/font_pressed_color = Color(0.8392157, 0.21960784, 0.23137255, 1)
-theme_override_fonts/font = ExtResource("1_bc6i7")
+theme_override_colors/font_hover_pressed_color = Color(0.8392157, 0.21960784, 0.23137255, 1)
 theme_override_font_sizes/font_size = 28
-theme_override_styles/normal = SubResource("StyleBoxEmpty_bc6i7")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_bc6i7")
-theme_override_styles/hover = SubResource("StyleBoxFlat_m0is4")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_7gtdv")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_jwsr6")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ro56m")
+theme_override_styles/pressed = SubResource("StyleBoxLine_p4u40")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rolao")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_qbwwq")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_5q5vg")
 text = "view"
+flat = false
+switch_on_hover = true
