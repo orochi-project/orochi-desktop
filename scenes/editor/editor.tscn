@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://c4ge46x737vxu"]
 
+[ext_resource type="Script" uid="uid://b3fxat76ht45m" path="res://scenes/editor/header_menubutton.gd" id="1_bc6i7"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_myi6a"]
 bg_color = Color(0.08627451, 0.08627451, 0.08627451, 1)
 border_width_bottom = 2
@@ -59,7 +61,7 @@ theme_override_constants/margin_bottom = 16
 layout_mode = 2
 theme_override_constants/separation = 32
 
-[node name="FileButton" type="MenuButton" parent="BackgroundColorRect/HeaderPanelContainer/HeaderMarginContainer/HeaderHBoxContainer" unique_id=34296908]
+[node name="FileMenuButton" type="MenuButton" parent="BackgroundColorRect/HeaderPanelContainer/HeaderMarginContainer/HeaderHBoxContainer" unique_id=34296908]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7294118, 0.7294118, 0.7294118, 1)
 theme_override_colors/font_pressed_color = Color(0.8392157, 0.21960784, 0.23137255, 1)
@@ -78,8 +80,9 @@ popup/item_0/text = "Open"
 popup/item_0/id = 0
 popup/item_1/text = "Save"
 popup/item_1/id = 2
+script = ExtResource("1_bc6i7")
 
-[node name="AudioButton" type="MenuButton" parent="BackgroundColorRect/HeaderPanelContainer/HeaderMarginContainer/HeaderHBoxContainer" unique_id=25795474]
+[node name="AudioMenuButton" type="MenuButton" parent="BackgroundColorRect/HeaderPanelContainer/HeaderMarginContainer/HeaderHBoxContainer" unique_id=25795474]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7294118, 0.7294118, 0.7294118, 1)
 theme_override_colors/font_pressed_color = Color(0.8392157, 0.21960784, 0.23137255, 1)
@@ -98,8 +101,9 @@ popup/item_0/text = "Import Audio"
 popup/item_0/id = 0
 popup/item_1/text = "Remove Audio"
 popup/item_1/id = 2
+script = ExtResource("1_bc6i7")
 
-[node name="EditButton" type="MenuButton" parent="BackgroundColorRect/HeaderPanelContainer/HeaderMarginContainer/HeaderHBoxContainer" unique_id=415207714]
+[node name="EditMenuButton" type="MenuButton" parent="BackgroundColorRect/HeaderPanelContainer/HeaderMarginContainer/HeaderHBoxContainer" unique_id=415207714]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7294118, 0.7294118, 0.7294118, 1)
 theme_override_colors/font_pressed_color = Color(0.8392157, 0.21960784, 0.23137255, 1)
@@ -132,8 +136,9 @@ popup/item_7/id = 7
 popup/item_7/separator = true
 popup/item_8/text = "Select All"
 popup/item_8/id = 8
+script = ExtResource("1_bc6i7")
 
-[node name="ViewButton" type="MenuButton" parent="BackgroundColorRect/HeaderPanelContainer/HeaderMarginContainer/HeaderHBoxContainer" unique_id=397250555]
+[node name="ViewMenuButton" type="MenuButton" parent="BackgroundColorRect/HeaderPanelContainer/HeaderMarginContainer/HeaderHBoxContainer" unique_id=397250555]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7294118, 0.7294118, 0.7294118, 1)
 theme_override_colors/font_pressed_color = Color(0.8392157, 0.21960784, 0.23137255, 1)
@@ -152,3 +157,4 @@ popup/item_0/text = "Zoom In"
 popup/item_0/id = 0
 popup/item_1/text = "Zoom Out"
 popup/item_1/id = 1
+script = ExtResource("1_bc6i7")
