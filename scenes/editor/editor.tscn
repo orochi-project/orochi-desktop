@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c4ge46x737vxu"]
 
 [ext_resource type="Script" uid="uid://b3fxat76ht45m" path="res://scenes/editor/header_menubutton.gd" id="1_bc6i7"]
+[ext_resource type="FontFile" uid="uid://cdjrhsyk4w1js" path="res://assets/fonts/dotgothic16/dotgothic16_regular.ttf" id="2_m0is4"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_myi6a"]
 bg_color = Color(0.08627451, 0.08627451, 0.08627451, 1)
@@ -27,6 +28,19 @@ expand_margin_right = 12.0
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5q5vg"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m0is4"]
+bg_color = Color(0.078431375, 0.078431375, 0.078431375, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d5sq5"]
+bg_color = Color(0.09411765, 0.09411765, 0.09411765, 1)
+border_width_right = 1
+border_color = Color(0.19607843, 0.19607843, 0.19607843, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5cfe8"]
+bg_color = Color(0.1254902, 0.1254902, 0.1254902, 1)
+border_width_left = 1
+border_color = Color(0.19607843, 0.19607843, 0.19607843, 1)
+
 [node name="Editor" type="Control" unique_id=529946480]
 layout_mode = 3
 anchors_preset = 15
@@ -35,33 +49,31 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="BackgroundColorRect" type="ColorRect" parent="." unique_id=550349476]
+[node name="EditorVBoxContainer" type="VBoxContainer" parent="." unique_id=1092148614]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.09411765, 0.09411765, 0.09411765, 1)
+theme_override_constants/separation = 0
 
-[node name="HeaderPanelContainer" type="PanelContainer" parent="BackgroundColorRect" unique_id=898545499]
-layout_mode = 0
-offset_right = 1920.0
-offset_bottom = 80.0
+[node name="HeaderPanelContainer" type="PanelContainer" parent="EditorVBoxContainer" unique_id=898545499]
+layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_myi6a")
 
-[node name="HeaderMarginContainer" type="MarginContainer" parent="BackgroundColorRect/HeaderPanelContainer" unique_id=591629941]
+[node name="HeaderMarginContainer" type="MarginContainer" parent="EditorVBoxContainer/HeaderPanelContainer" unique_id=591629941]
 layout_mode = 2
 theme_override_constants/margin_left = 64
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 64
 theme_override_constants/margin_bottom = 16
 
-[node name="HeaderHBoxContainer" type="HBoxContainer" parent="BackgroundColorRect/HeaderPanelContainer/HeaderMarginContainer" unique_id=1261358258]
+[node name="HeaderHBoxContainer" type="HBoxContainer" parent="EditorVBoxContainer/HeaderPanelContainer/HeaderMarginContainer" unique_id=1261358258]
 layout_mode = 2
 theme_override_constants/separation = 32
 
-[node name="FileMenuButton" type="MenuButton" parent="BackgroundColorRect/HeaderPanelContainer/HeaderMarginContainer/HeaderHBoxContainer" unique_id=34296908]
+[node name="FileMenuButton" type="MenuButton" parent="EditorVBoxContainer/HeaderPanelContainer/HeaderMarginContainer/HeaderHBoxContainer" unique_id=34296908]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7294118, 0.7294118, 0.7294118, 1)
 theme_override_colors/font_pressed_color = Color(0.8392157, 0.21960784, 0.23137255, 1)
@@ -82,7 +94,7 @@ popup/item_1/text = "Save"
 popup/item_1/id = 2
 script = ExtResource("1_bc6i7")
 
-[node name="AudioMenuButton" type="MenuButton" parent="BackgroundColorRect/HeaderPanelContainer/HeaderMarginContainer/HeaderHBoxContainer" unique_id=25795474]
+[node name="AudioMenuButton" type="MenuButton" parent="EditorVBoxContainer/HeaderPanelContainer/HeaderMarginContainer/HeaderHBoxContainer" unique_id=25795474]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7294118, 0.7294118, 0.7294118, 1)
 theme_override_colors/font_pressed_color = Color(0.8392157, 0.21960784, 0.23137255, 1)
@@ -103,7 +115,7 @@ popup/item_1/text = "Remove Audio"
 popup/item_1/id = 2
 script = ExtResource("1_bc6i7")
 
-[node name="EditMenuButton" type="MenuButton" parent="BackgroundColorRect/HeaderPanelContainer/HeaderMarginContainer/HeaderHBoxContainer" unique_id=415207714]
+[node name="EditMenuButton" type="MenuButton" parent="EditorVBoxContainer/HeaderPanelContainer/HeaderMarginContainer/HeaderHBoxContainer" unique_id=415207714]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7294118, 0.7294118, 0.7294118, 1)
 theme_override_colors/font_pressed_color = Color(0.8392157, 0.21960784, 0.23137255, 1)
@@ -138,7 +150,7 @@ popup/item_8/text = "Select All"
 popup/item_8/id = 8
 script = ExtResource("1_bc6i7")
 
-[node name="ViewMenuButton" type="MenuButton" parent="BackgroundColorRect/HeaderPanelContainer/HeaderMarginContainer/HeaderHBoxContainer" unique_id=397250555]
+[node name="ViewMenuButton" type="MenuButton" parent="EditorVBoxContainer/HeaderPanelContainer/HeaderMarginContainer/HeaderHBoxContainer" unique_id=397250555]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7294118, 0.7294118, 0.7294118, 1)
 theme_override_colors/font_pressed_color = Color(0.8392157, 0.21960784, 0.23137255, 1)
@@ -158,3 +170,36 @@ popup/item_0/id = 0
 popup/item_1/text = "Zoom Out"
 popup/item_1/id = 1
 script = ExtResource("1_bc6i7")
+
+[node name="BodyHSplitContainer" type="HSplitContainer" parent="EditorVBoxContainer" unique_id=380849464]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_default_cursor_shape = 15
+theme_override_styles/split_bar_background = SubResource("StyleBoxFlat_m0is4")
+
+[node name="BodyDrawerPanelContainer" type="PanelContainer" parent="EditorVBoxContainer/BodyHSplitContainer" unique_id=1896811691]
+custom_minimum_size = Vector2(350, 0)
+custom_maximum_size = Vector2(600, -1)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_d5sq5")
+
+[node name="BodyDrawerMarginContainer" type="MarginContainer" parent="EditorVBoxContainer/BodyHSplitContainer/BodyDrawerPanelContainer" unique_id=1323931795]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 24
+
+[node name="BodyDrawerLabel" type="Label" parent="EditorVBoxContainer/BodyHSplitContainer/BodyDrawerPanelContainer/BodyDrawerMarginContainer" unique_id=1881623163]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.7294118, 0.7294118, 0.7294118, 1)
+theme_override_fonts/font = ExtResource("2_m0is4")
+theme_override_font_sizes/font_size = 22
+text = "Drawer"
+
+[node name="BodyContentPanelContainer" type="PanelContainer" parent="EditorVBoxContainer/BodyHSplitContainer" unique_id=1262689034]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_5cfe8")
